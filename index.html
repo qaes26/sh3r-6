@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى ريم - نبض القلب</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #0f000b 0%, #3d0a1f 50%, #1a0011 100%);
+            margin: 0;
+            overflow: hidden;
+            height: 100vh;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .amiri-font {
+            font-family: 'Amiri', serif;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            top: -10vh;
+            color: #ff3366;
+            animation: fall linear forwards;
+            opacity: 0;
+            z-index: 0;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) scale(0.5) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(110vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        /* Glassmorphism Container */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            z-index: 10;
+        }
+
+        /* Typewriter Cursor */
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background-color: #ff3366;
+            vertical-align: middle;
+            animation: blink 0.8s infinite;
+            margin-right: 5px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Glowing Text */
+        .glow-text {
+            text-shadow: 0 0 10px rgba(255, 51, 102, 0.5), 0 0 20px rgba(255, 51, 102, 0.3);
+        }
+    </style>
+</head>
+<body class="relative w-full h-full">
+
+    <!-- Hearts Container -->
+    <div id="hearts-container" class="absolute inset-0 pointer-events-none overflow-hidden w-full h-full"></div>
+
+    <!-- Main Content -->
+    <main class="glass-card relative z-10 w-11/12 max-w-3xl p-8 md:p-12 rounded-3xl text-center flex flex-col items-center justify-center min-h-[60vh]">
+        
+        <div class="mb-8">
+            <svg class="w-16 h-16 md:w-20 md:h-20 mx-auto text-pink-500 animate-pulse drop-shadow-lg" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+        </div>
+
+        <h1 class="text-3xl md:text-5xl font-bold mb-4 glow-text text-pink-100">إلى أميرة قلبي، ريم</h1>
+        <div class="w-24 h-1 bg-pink-500 rounded-full mb-10 mx-auto shadow-[0_0_10px_#ff3366]"></div>
+
+        <!-- The Poetry Screen -->
+        <div class="h-40 flex items-center justify-center w-full">
+            <p class="amiri-font text-2xl md:text-4xl text-white leading-relaxed font-semibold">
+                <span id="typewriter-text"></span><span class="cursor"></span>
+            </p>
+        </div>
+
+    </main>
+
+    <!-- Footer Credits -->
+    <footer class="absolute bottom-6 z-10 text-center w-full opacity-70 hover:opacity-100 transition-opacity duration-300">
+        <p class="text-sm md:text-base text-pink-200 tracking-wider">
+            صُنع بكل حُب | من إعداد <span class="font-bold text-pink-400">قيس جازي</span> &copy; 2026
+        </p>
+    </footer>
+
+    <script>
+        // Array of 50 Romantic Verses for Reem
+        const verses = [
+            "ريم.. يا أجمل صدفة غيرت مجرى حياتي.",
+            "في عينيكِ أرى العالم بأسره، وفي ابتسامتكِ يشرق صبحي.",
+            "أنتِ لستِ فقط حبيبتي، أنتِ نبض وريدي.",
+            "يا وردةً تفتحت في بستان عمري فملأته عطراً.",
+            "لو كان الحب يُقاس، لكان حبي لكِ بحجْم السماء.",
+            "ريم.. اسمكِ أغنية أرددها في كل لحظة.",
+            "كل قصائد العشق لا تكفي لوصف جمال روحكِ.",
+            "أحبكِ اليوم، وغداً، وإلى آخر أنفاسي.",
+            "أنتِ النجمة التي تضيء لياليَّ المعتمة.",
+            "بين الحرف والحرف.. أكتب اسمكِ يا ريم.",
+            "يا ملاكي الذي هبط من السماء ليسكن قلبي.",
+            "حين تضحكين، تتوقف عقارب الساعة عن الدوران.",
+            "أنتِ الرواية التي لا أريد أن أصل إلى نهايتها.",
+            "ريم.. يا قطعة من الجنة تمشي على الأرض.",
+            "كلما نظرت إليكِ، أدركت أن حظي عظيم في هذه الدنيا.",
+            "أدمنت تفاصيلكِ، كأنكِ الهواء الذي أتنفسه.",
+            "يا سيدة النساء.. ويا أميرة الفؤاد.",
+            "في قلبكِ وطني، وفي أحضانكِ كل أماني.",
+            "ريم.. حروف اسمكِ تعزف لحناً يطرب وجداني.",
+            "لو أن لي ألف قلب.. لأحببتكِ بها جميعاً.",
+            "يا من سرقتِ النوم من عيني وأسكنتِ طيفكِ أحلامي.",
+            "أنتِ النور الذي بدّد عتمة أيامي الماضية.",
+            "لا أرى من النساء سواكِ، كأن الله خلقكِ أنتِ فقط.",
+            "ريم.. دعينا نكتب قصة حبنا على صفحات الغيم.",
+            "حبكِ هو المعجزة التي كنت أنتظرها طوال عمري.",
+            "عيناكِ بحرٌ عميق.. وأنا الغريق الذي لا يطلب النجاة.",
+            "أحبكِ بقدر ما في هذا الكون من نجوم ورمال.",
+            "أنتِ عيدي، وأنتِ فرحتي، وأنتِ كل ما أملك.",
+            "ريم.. يا قصيدة شعرٍ عجزت عن صياغتها القوافي.",
+            "أنتِ دعوة أمي المستجابة في ليلة قدر.",
+            "يا شمس شموسي، ويا قمر ليالي الساهرة.",
+            "كلما نطقتِ اسمي، شعرت بأن الحياة تبتسم لي.",
+            "وجودكِ بجانبي هو أثمن هدية منحني إياها القدر.",
+            "ريم.. لا أريد من الدنيا شيئاً سوى أن تبقي معي.",
+            "أنتِ بدايتي، وأنتِ نهايتي، وما بينهما حبٌ أبدي.",
+            "كل الأغاني العاطفية تبدو وكأنها كُتبت لكِ وحدكِ.",
+            "أحبكِ لأنكِ أنتِ.. بروحكِ، بقلبكِ، بكل تفاصيلكِ.",
+            "يا ربيعاً دائماً يزهر في حنايا صدري.",
+            "ريم.. أنتِ الحلم الذي أصبح أجمل واقع أعيشه.",
+            "لو كان لي أمنية واحدة.. لتمنيت أن أتنفسكِ.",
+            "يا سراً جميلاً أخبئه بين ضلوعي عن أعين الناس.",
+            "في صوتكِ دفء يذيب جليد أحزاني كلها.",
+            "أنتِ الملاذ الآمن حين تضيق بي الدنيا.",
+            "ريم.. وجهكِ هو الوجه الوحيد الذي لا أملّ النظر إليه.",
+            "أنتِ أجمل انتصاراتي، وأعظم إنجازات قلبي.",
+            "يا من علمتني كيف يكون العشق أسطورة.",
+            "كل ثانية تمر وأنتِ بعيدة.. هي عمر ضائع.",
+            "أحبكِ حباً يتجاوز حدود الكلمات والمعاني.",
+            "ريم.. سأبقى أحبكِ حتى يفنى الحب أو أفنى أنا.",
+            "وختاماً.. أنتِ الروح التي تسري في جسدي، أحبكِ يا ريم."
+        ];
+
+        // Typewriter Effect Variables
+        const textElement = document.getElementById("typewriter-text");
+        let currentVerseIndex = 0;
+        let currentCharIndex = 0;
+        let isDeleting = false;
+        let typingSpeed = 80;
+        let deletingSpeed = 40;
+        let pauseEnd = 2500; // Time to wait after finishing a verse
+        let pauseStart = 500; // Time to wait before starting a new verse
+
+        function typeWriter() {
+            const currentVerse = verses[currentVerseIndex];
+            
+            if (isDeleting) {
+                // Delete characters
+                textElement.textContent = currentVerse.substring(0, currentCharIndex - 1);
+                currentCharIndex--;
+            } else {
+                // Add characters
+                textElement.textContent = currentVerse.substring(0, currentCharIndex + 1);
+                currentCharIndex++;
+            }
+
+            let timeoutSpeed = isDeleting ? deletingSpeed : typingSpeed;
+
+            // If finished typing the verse
+            if (!isDeleting && currentCharIndex === currentVerse.length) {
+                isDeleting = true;
+                timeoutSpeed = pauseEnd; // Pause before deleting
+            } 
+            // If finished deleting the verse
+            else if (isDeleting && currentCharIndex === 0) {
+                isDeleting = false;
+                currentVerseIndex = (currentVerseIndex + 1) % verses.length; // Move to next verse, loop back if at end
+                timeoutSpeed = pauseStart; // Pause before typing new
+            }
+
+            setTimeout(typeWriter, timeoutSpeed);
+        }
+
+        // Start the typing effect
+        setTimeout(typeWriter, 1000);
+
+        // Falling Hearts Generator
+        const heartsContainer = document.getElementById('hearts-container');
+        const heartSymbols = ['❤️', '💖', '💕', '💗', '💓', '💘'];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // Randomize heart properties
+            const randomSymbol = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            const randomLeft = Math.random() * 100; // Random horizontal position
+            const randomSize = Math.random() * 1.5 + 0.5; // Random size
+            const randomDuration = Math.random() * 8 + 6; // Random falling speed (6s to 14s)
+
+            heart.textContent = randomSymbol;
+            heart.style.left = `${randomLeft}vw`;
+            heart.style.fontSize = `${randomSize}rem`;
+            heart.style.animationDuration = `${randomDuration}s`;
+
+            heartsContainer.appendChild(heart);
+
+            // Remove heart after animation finishes
+            setTimeout(() => {
+                heart.remove();
+            }, randomDuration * 1000);
+        }
+
+        // Create hearts at regular intervals
+        setInterval(createHeart, 400); // New heart every 400ms
+
+        // Initial burst of hearts
+        for(let i=0; i<10; i++){
+            setTimeout(createHeart, Math.random() * 2000);
+        }
+
+    </script>
+</body>
+</html>
